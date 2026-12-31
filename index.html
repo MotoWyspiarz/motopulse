@@ -344,6 +344,52 @@
       margin-bottom: 4px;
     }
 
+    
+    /* News */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .news-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .news-badge {
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+    .news-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+    .news-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
     /* Support */
     .support-box {
       background: var(--surface);
@@ -397,7 +443,7 @@
       <div class="nav-actions">
         <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
         <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Screens</a>
-        <a href="#beta" class="nav-link" data-i18n="nav_beta">Closed Beta</a>
+        <a href="#news" class="nav-link" data-i18n="nav_news">News</a>
         <a href="privacy-policy.html" class="nav-link" data-i18n="nav_privacy">Privacy Policy</a>
         <div class="lang-switch" role="tablist" aria-label="Language">
           <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
@@ -419,8 +465,8 @@
         Turn your Android phone into a high-contrast AMOLED motorcycle cockpit. Measure lean angle without OBD, track G-forces, analyze rides on OpenStreetMap, and export 3-page Track Analysis PDF reports.
       </p>
       <div class="cta-row">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3PQeYsTPQVq_M8Aj7uHKxBScD2qrp1984AfJsYI6CVrDbaw/viewform" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="cta_join">
-          Join Closed Beta (40 Spots)
+        <a href="#news" class="btn btn-primary" data-i18n="cta_news">
+          Latest News &amp; Launch Status
         </a>
         <a href="#features" class="btn btn-secondary" data-i18n="cta_explore">Explore Features</a>
       </div>
@@ -442,8 +488,8 @@
           <span data-i18n="trust_3_d">Glove-friendly &amp; sunlight readable</span>
         </div>
         <div class="trust-item">
-          <strong data-i18n="trust_4_t">Free Lifetime PRO</strong>
-          <span data-i18n="trust_4_d">For the first 40 beta testers</span>
+          <strong data-i18n="trust_4_t">Closed Beta Full</strong>
+          <span data-i18n="trust_4_d">Coming soon to Google Play</span>
         </div>
       </div>
     </section>
@@ -503,36 +549,24 @@
       </div>
     </section>
 
-    <!-- CLOSED BETA -->
-    <section id="beta">
-      <div class="beta-box">
-        <div class="beta-pill" data-i18n="beta_pill">LIMITED TO 40 ANDROID TESTERS</div>
-        <h2 class="section-title" data-i18n="beta_title">Join the Google Play Closed Beta</h2>
-        <p class="section-sub" data-i18n="beta_sub">
-          Help test MotoPulse before public launch on Google Play. All 40 early testers will automatically receive future PRO features FREE for life.
-        </p>
-
-        <div class="beta-steps">
-          <div class="beta-step">
-            <strong data-i18n="s1_t">1. Leave your Gmail</strong>
-            <span data-i18n="s1_d">Submit the Google Play email used on your Android phone via the short form below.</span>
+    <!-- NEWS -->
+    <section id="news">
+      <h2 class="section-title" data-i18n="news_title">Project News &amp; Updates</h2>
+      <p class="section-sub" data-i18n="news_sub">
+        Follow MotoPulse development progress and Google Play launch updates.
+      </p>
+      <div class="news-list">
+        <!-- ADD NEW POSTS AT THE TOP OF THIS LIST -->
+        <article class="news-card">
+          <div class="news-meta">
+            <span>2026-12-31</span>
+            <span class="news-badge" data-i18n="n1_badge">Google Play Review</span>
           </div>
-          <div class="beta-step">
-            <strong data-i18n="s2_t">2. Install from Google Play</strong>
-            <span data-i18n="s2_d">You'll receive the official Google Play Closed Beta opt-in link by email.</span>
-          </div>
-          <div class="beta-step">
-            <strong data-i18n="s3_t">3. Keep for 14 Days</strong>
-            <span data-i18n="s3_d">Keep MotoPulse installed for 14 days, try DEMO mode or real rides, and share feedback.</span>
-          </div>
-        </div>
-
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe3PQeYsTPQVq_M8Aj7uHKxBScD2qrp1984AfJsYI6CVrDbaw/viewform" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="beta_btn">
-          Sign Up for Closed Beta &rarr;
-        </a>
-        <p style="margin: 14px 0 0; font-size: 0.85rem; color: var(--muted);" data-i18n="beta_note">
-          Zero spam. Your email is used strictly to invite you to the Google Play Closed Test.
-        </p>
+          <h3 data-i18n="n1_t">Closed Beta Roster Full (38 Riders) &amp; Submitted to Google Play!</h3>
+          <p data-i18n="n1_d">
+            Huge thank you to everyone who signed up! All closed beta spots are now filled with 38 Android riders, and MotoPulse v1.0.4 has been officially submitted to Google Play for closed testing review. Once Google approves the build, testers will receive their official Play Store invite link by email. Public launch on Google Play will follow right after the 14-day closed test!
+          </p>
+        </article>
       </div>
     </section>
 
@@ -574,13 +608,13 @@
         nav_gallery: "Screens",
         gal_title: "App Preview",
         gal_sub: "Click any screen to zoom in. Pure AMOLED Dark interface designed for motorcycles.",
-        nav_beta: "Closed Beta",
+        nav_news: "News",
         nav_privacy: "Privacy Policy",
         hero_badge: "Android • 100% Offline-First • No Ads • No Account",
         hero_title_1: "Motorcycle Telemetry & ",
         hero_title_2: "Real Lean Angle",
         hero_lead: "Turn your Android phone into a high-contrast AMOLED motorcycle cockpit. Measure lean angle without OBD, track G-forces, analyze rides on OpenStreetMap, and export 3-page Track Analysis PDF reports.",
-        cta_join: "Join Closed Beta (40 Spots)",
+        cta_news: "Latest News & Launch Status",
         cta_explore: "Explore Features",
         trust_1_t: "No OBD / Hardware",
         trust_1_d: "50 Hz Gyro + Accel + GPS fusion",
@@ -588,8 +622,8 @@
         trust_2_d: "Your GPS routes never leave your phone",
         trust_3_t: "AMOLED Dark UI",
         trust_3_d: "Glove-friendly & sunlight readable",
-        trust_4_t: "Free Lifetime PRO",
-        trust_4_d: "For the first 40 beta testers",
+        trust_4_t: "Closed Beta Full",
+        trust_4_d: "Coming soon to Google Play",
         feat_title: "Built by a Rider, for Riders",
         feat_sub: "Everything you need for street rides and track days — packed into a fast, native Kotlin app.",
         f1_t: "True Lean Angle & Live Cockpit",
@@ -604,11 +638,11 @@
         f5_d: "Automatically adds recorded GPS distance to your motorcycle odometer. Customize maintenance intervals (km/mi or days) for chain lube, oil, tires, and more.",
         f6_t: "Crash Detection (SOS) & Backup",
         f6_d: "Optional on-device fall detector with loud countdown alarm and emergency GPS SMS. One-tap local ZIP backup & restore — manual or automatic after every ride.",
-        beta_pill: "LIMITED TO 40 ANDROID TESTERS",
-        beta_title: "Join the Google Play Closed Beta",
-        beta_sub: "Help test MotoPulse before public launch on Google Play. All 40 early testers will automatically receive future PRO features FREE for life.",
-        s1_t: "1. Leave your Gmail",
-        s1_d: "Submit the Google Play email used on your Android phone via the short form below.",
+        news_title: "Project News & Updates",
+        news_sub: "Follow MotoPulse development progress and Google Play launch updates.",
+        n1_badge: "Google Play Review",
+        n1_t: "Closed Beta Roster Full (38 Riders) & Submitted to Google Play!",
+        n1_d: "Huge thank you to everyone who signed up! All closed beta spots are now filled with 38 Android riders, and MotoPulse v1.0.4 has been officially submitted to Google Play for closed testing review. Once Google approves the build, testers will receive their official Play Store invite link by email. Public launch on Google Play will follow right after the 14-day closed test!",
         s2_t: "2. Install from Google Play",
         s2_d: "You'll receive the official Google Play Closed Beta opt-in link by email.",
         s3_t: "3. Keep for 14 Days",
@@ -624,13 +658,13 @@
         nav_gallery: "Ekrany",
         gal_title: "Podgląd aplikacji",
         gal_sub: "Kliknij dowolny ekran, aby go powiększyć. Czysty interfejs AMOLED stworzony na motocykl.",
-        nav_beta: "Testy Beta",
+        nav_news: "Aktualności",
         nav_privacy: "Polityka Prywatności",
         hero_badge: "Android • 100% Offline • Zero Reklam • Bez Konta",
         hero_title_1: "Telemetria Motocyklowa i ",
         hero_title_2: "Prawdziwy Kąt Pochylenia",
         hero_lead: "Zamień swój telefon z Androidem w czytelny kokpit motocyklowy AMOLED. Mierz kąt pochylenia bez OBD, analizuj siły G na mapie OpenStreetMap i generuj 3-stronicowe raporty PDF z Analizą Torową.",
-        cta_join: "Dołącz do Testów Beta (40 miejsc)",
+        cta_news: "Aktualności i status premiery",
         cta_explore: "Zobacz funkcje",
         trust_1_t: "Bez OBD i czujników",
         trust_1_d: "Fuzja żyroskopu 50 Hz + akcelerometru + GPS",
@@ -638,8 +672,8 @@
         trust_2_d: "Twoje trasy GPS nigdy nie opuszczają telefonu",
         trust_3_t: "Interfejs AMOLED",
         trust_3_d: "Czytelny w słońcu i wygodny w rękawicach",
-        trust_4_t: "Darmowe PRO na zawsze",
-        trust_4_d: "Dla pierwszych 40 testerów aplikacji",
+        trust_4_t: "Lista Beta zamknięta",
+        trust_4_d: "Wkrótce w Google Play",
         feat_title: "Stworzona przez motocyklistę, dla motocyklistów",
         feat_sub: "Wszystko, czego potrzebujesz na drogę i na tor — w szybkiej, natywnej aplikacji na Androida.",
         f1_t: "Prawdziwy kąt pochylenia i Kokpit",
@@ -654,11 +688,11 @@
         f5_d: "Automatycznie dolicza dystans GPS do przebiegu motocykla. Ustaw własne interwały (km/mi lub dni) dla łańcucha, oleju, opon i innych czynności.",
         f6_t: "Wykrywanie upadku (SOS) i Backup",
         f6_d: "Opcjonalny detektor upadku z głośnym alarmem i SMS-em z linkiem GPS. Lokalna kopia zapasowa ZIP jednym kliknięciem — ręcznie lub automatycznie po każdej jeździe.",
-        beta_pill: "LIMIT: 40 TESTERÓW NA ANDROIDZIE",
-        beta_title: "Dołącz do Zamkniętych Testów w Google Play",
-        beta_sub: "Pomóż przetestować MotoPulse przed premierą w Sklepie Play. Pierwszych 40 testerów zachowa przyszłą wersję PRO za darmo na zawsze.",
-        s1_t: "1. Zostaw swój adres Gmail",
-        s1_d: "Wpisz w krótkim formularzu adres Gmail, na którym korzystasz ze Sklepu Play na telefonie.",
+        news_title: "Aktualności projektu",
+        news_sub: "Śledź postępy prac nad MotoPulse oraz status premiery w Google Play.",
+        n1_badge: "Weryfikacja Google Play",
+        n1_t: "Lista testerów pełna (38 motocyklistów) — aplikacja wysłana do Google Play!",
+        n1_d: "Wielkie dzięki wszystkim za zgłoszenia! Lista zamkniętych testów jest już pełna (38 motocyklistów na Androidzie), a MotoPulse v1.0.4 zostało oficjalnie wysłane do recenzji Google Play. Jak tylko Google zatwierdzi wersję, testerzy otrzymają e-mailem oficjalny link do Sklepu Play. Publiczna premiera nastąpi zaraz po zakończeniu 14-dniowych testów!",
         s2_t: "2. Pobierz ze Sklepu Play",
         s2_d: "Wyślemy Ci oficjalny link do dołączenia do zamkniętych testów w Google Play.",
         s3_t: "3. Testuj przez 14 dni",
