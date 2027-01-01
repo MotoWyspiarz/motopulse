@@ -426,6 +426,91 @@
       flex-wrap: wrap;
       gap: 18px;
     }
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      text-align: left;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { color: var(--text); border-color: rgba(0, 229, 255, 0.45); }
+    .modal-card h3 { margin: 0 36px 8px 0; font-size: 1.2rem; }
+    .modal-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .modal-email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #0a0d12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .modal-email-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      word-break: break-all;
+      user-select: all;
+    }
+    .modal-copy-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .modal-copy-btn:hover { border-color: rgba(0, 229, 255, 0.5); }
+    .modal-copy-btn.copied { border-color: #00e676; color: #00e676; }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-actions .btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
     .hidden { display: none !important; }
     @media (max-width: 640px) {
       .nav-link { display: none; }
@@ -608,9 +693,9 @@
             Have a question, want to chat, share an idea for MotoPulse, or just say hello? Feel free to send me a private message — I read and reply to every email personally.
           </p>
         </div>
-        <a href="mailto:motowyspiarz@gmail.com?subject=MotoPulse" class="btn btn-secondary" data-i18n="contact_btn">
+        <button type="button" class="btn btn-secondary" onclick="openContactModal()" data-i18n="contact_btn">
           Contact Me
-        </a>
+        </button>
       </div>
     </section>
   </main>
@@ -621,7 +706,7 @@
       <div class="footer-links">
         <a href="privacy-policy.html" data-i18n="nav_privacy">Privacy Policy</a>
         <a href="https://www.youtube.com/@MotoWyspiarz" target="_blank" rel="noopener">YouTube (PL)</a>
-        <a href="mailto:motowyspiarz@gmail.com">motowyspiarz@gmail.com</a>
+        <a href="mailto:motowyspiarz@gmail.com?subject=MotoPulse" onclick="openContactModal(event)">motowyspiarz@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -629,6 +714,22 @@
   
   <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()" role="dialog" aria-modal="true">
     <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <div id="contact-modal" class="modal-backdrop hidden" onclick="closeContactModal()" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" onclick="closeContactModal()" aria-label="Close">&times;</button>
+      <h3 id="contact-modal-title" data-i18n="cm_title">✉️ Send Me an Email</h3>
+      <p data-i18n="cm_sub">Copy my email address below or open Gmail / your mail app directly:</p>
+      <div class="modal-email-row">
+        <span id="contact-email-text" class="modal-email-addr">motowyspiarz@gmail.com</span>
+        <button type="button" id="copy-email-btn" class="modal-copy-btn" onclick="copyContactEmail()" data-i18n="cm_copy">Copy</button>
+      </div>
+      <div class="modal-actions">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=motowyspiarz@gmail.com&amp;su=MotoPulse" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="cm_gmail">Open in Gmail (Web)</a>
+        <a href="mailto:motowyspiarz@gmail.com?subject=MotoPulse" class="btn btn-secondary" data-i18n="cm_mailto">Open Default Mail App</a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -689,6 +790,12 @@
         contact_t: "✉️ Get in Touch",
         contact_d: "Have a question, want to chat, share an idea for MotoPulse, or just say hello? Feel free to send me a private message — I read and reply to every email personally.",
         contact_btn: "Contact Me",
+        cm_title: "✉️ Send Me an Email",
+        cm_sub: "Copy my email address below or open Gmail / your mail app directly:",
+        cm_copy: "Copy",
+        cm_copied: "✓ Copied!",
+        cm_gmail: "Open in Gmail (Web)",
+        cm_mailto: "Open Default Mail App",
         footer_copy: "© 2026 MotoPulse — Created by Marcin Gajewski (MotoWyspiarz)"
       },
       pl: {
@@ -747,6 +854,12 @@
         contact_t: "✉️ Skontaktuj się ze mną",
         contact_d: "Masz pytania, chcesz o czymś porozmawiać, masz pomysł na nową funkcję albo po prostu chcesz się odezwać i coś powiedzieć? Wyślij mi prywatną wiadomość — osobiście czytam i odpowiadam na każdego maila.",
         contact_btn: "Skontaktuj się",
+        cm_title: "✉️ Wyślij mi wiadomość",
+        cm_sub: "Skopiuj mój adres e-mail poniżej albo otwórz bezpośrednio Gmaila lub aplikację pocztową:",
+        cm_copy: "Kopiuj",
+        cm_copied: "✓ Skopiowano!",
+        cm_gmail: "Otwórz w Gmailu (przeglądarka)",
+        cm_mailto: "Otwórz aplikację pocztową",
         footer_copy: "© 2026 MotoPulse — Autor: Marcin Gajewski (MotoWyspiarz)"
       },
       de: {
@@ -799,6 +912,12 @@
         contact_t: "✉️ Kontakt aufnehmen",
         contact_d: "Hast du Fragen, möchtest dich austauschen, hast eine Idee für MotoPulse oder willst einfach kurz Hallo sagen? Schreib mir gerne eine private Nachricht — ich lese und beantworte jede E-Mail persönlich.",
         contact_btn: "Kontakt",
+        cm_title: "✉️ E-Mail senden",
+        cm_sub: "Kopiere meine E-Mail-Adresse oder öffne direkt Gmail bzw. deine Mail-App:",
+        cm_copy: "Kopieren",
+        cm_copied: "✓ Kopiert!",
+        cm_gmail: "In Gmail öffnen (Browser)",
+        cm_mailto: "Standard-Mail-App öffnen",
         footer_copy: "© 2026 MotoPulse — Entwickelt von Marcin Gajewski (MotoWyspiarz)"
       },
       fr: {
@@ -851,6 +970,12 @@
         contact_t: "✉️ Me contacter",
         contact_d: "Vous avez une question, envie de discuter, une idée pour MotoPulse ou simplement envie de passer dire bonjour ? N'hésitez pas à m'envoyer un message privé — je lis et réponds personnellement à chaque e-mail.",
         contact_btn: "Me contacter",
+        cm_title: "✉️ M'envoyer un e-mail",
+        cm_sub: "Copiez mon adresse e-mail ci-dessous ou ouvrez directement Gmail ou votre application mail :",
+        cm_copy: "Copier",
+        cm_copied: "✓ Copié !",
+        cm_gmail: "Ouvrir dans Gmail (navigateur)",
+        cm_mailto: "Ouvrir l'application mail",
         footer_copy: "© 2026 MotoPulse — Créé par Marcin Gajewski (MotoWyspiarz)"
       }
     };
@@ -864,14 +989,19 @@
     };
 
     const supportedLangs = ['en', 'pl', 'de', 'fr'];
+    let currentLang = 'en';
+    let copyResetTimer = null;
 
     function setLang(lang) {
       if (!supportedLangs.includes(lang)) lang = 'en';
+      currentLang = lang;
       const dict = i18n[lang] || i18n.en;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) copyBtn.classList.remove('copied');
       const imgs = galleryImages[lang] || galleryImages.en;
       const alts = galleryAlts[lang] || galleryAlts.en;
       for (let i = 0; i < imgs.length; i++) {
@@ -907,7 +1037,49 @@
     function closeLightbox() {
       document.getElementById("lightbox").classList.add("hidden");
     }
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    function openContactModal(e) {
+      if (e) e.preventDefault();
+      const modal = document.getElementById("contact-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+    function closeContactModal() {
+      const modal = document.getElementById("contact-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+    function copyContactEmail() {
+      const email = "motowyspiarz@gmail.com";
+      const showCopied = () => {
+        const btn = document.getElementById("copy-email-btn");
+        if (!btn) return;
+        const dict = i18n[currentLang] || i18n.en;
+        btn.textContent = dict.cm_copied || "✓ Copied!";
+        btn.classList.add("copied");
+        if (copyResetTimer) clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          const d = i18n[currentLang] || i18n.en;
+          btn.textContent = d.cm_copy || "Copy";
+          btn.classList.remove("copied");
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(() => fallbackCopy(email, showCopied));
+      } else {
+        fallbackCopy(email, showCopied);
+      }
+    }
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      onDone();
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLightbox(); closeContactModal(); } });
 
   </script>
 </body>
