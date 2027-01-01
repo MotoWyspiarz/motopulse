@@ -64,11 +64,11 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       transition: all 0.15s ease;
     }
     .lang-switch button.active {
@@ -156,8 +156,10 @@
         <span>Package ID: <code>com.motowyspiarz.motopulse</code></span>
       </div>
       <div class="lang-switch" role="tablist" aria-label="Language switcher">
-        <button id="btn-en" class="active" onclick="setLang('en')">English</button>
-        <button id="btn-pl" onclick="setLang('pl')">Polski</button>
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-pl" onclick="setLang('pl')">PL</button>
+        <button id="btn-de" onclick="setLang('de')">DE</button>
+        <button id="btn-fr" onclick="setLang('fr')">FR</button>
       </div>
     </header>
 
@@ -416,17 +418,277 @@
       </section>
     </main>
 
+    <!-- GERMAN VERSION -->
+    <main id="content-de" class="hidden">
+      <p class="meta"><strong>Datenschutzerklärung</strong> &bull; Gültig ab: 28. Dezember 2026 &bull; Entwickler: Marcin Gajewski (MotoWyspiarz)</p>
+
+      <section class="card highlight">
+        <h2>1. Datenschutz auf einen Blick</h2>
+        <p>
+          <strong>MotoPulse</strong> ist eine <em>Offline-First</em>-App für Motorrad-Telemetrie, Schräglagenmessung und
+          Tourenanalyse. Wir respektieren deine Privatsphäre: <strong>MotoPulse erfordert kein Benutzerkonto, zeigt keine
+          Werbung an, überträgt deine Fahrten nicht an externe Server und verkauft oder teilt niemals deine persönlichen Daten.</strong>
+        </p>
+        <p>
+          Alle aufgezeichneten Fahrten, GPS-Routen, Sensordaten, Wartungsprotokolle deiner Garage und Backups werden
+          <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert.
+        </p>
+      </section>
+
+      <section class="card disclosure">
+        <h2>2. Wichtiger Hinweis — Sensible Berechtigungen</h2>
+        <h3>Standort im Hintergrund (<code>ACCESS_BACKGROUND_LOCATION</code> &amp; <code>FOREGROUND_SERVICE_LOCATION</code>)</h3>
+        <p>
+          MotoPulse erfasst und verarbeitet präzise Standortdaten lokal auf deinem Gerät, <strong>auch wenn die App geschlossen,
+          minimiert oder der Bildschirm ausgeschaltet ist</strong> — ausschließlich für die optionale automatische
+          Motorrad-Fahrtenaufzeichnung (Auto-Start / Auto-Stop), die unterbrechungsfreie GPS-Aufzeichnung im Taschenmodus
+          sowie die Ermittlung von GPS-Koordinaten für Notfall-Sturzmeldungen. Standortdaten werden <strong>niemals auf
+          Server des Entwicklers hochgeladen</strong> und <strong>niemals für Werbung oder Tracking verwendet</strong>.
+          Du kannst Auto-Start jederzeit deaktivieren oder die Standortberechtigung in den Android-Einstellungen widerrufen.
+        </p>
+
+        <h3>Notfall-SOS-SMS (<code>SEND_SMS</code>)</h3>
+        <p>
+          Wenn du die Sturzerkennung (SOS) ausdrücklich aktivierst und eine vertrauenswürdige Notfallnummer hinterlegst,
+          nutzt MotoPulse die Berechtigung <code>SEND_SMS</code> ausschließlich dazu, eine automatische Notfall-SMS mit
+          deinen letzten bekannten GPS-Koordinaten (OpenStreetMap-Link) zu senden, falls ein schwerer Motorradsturz erkannt
+          und der Countdown auf dem Bildschirm nicht abgebrochen wird. MotoPulse liest niemals deine SMS-Nachrichten,
+          versendet keine Werbenachrichten und überträgt die Notfall-SMS direkt über deinen Mobilfunkanbieter an deinen
+          eingetragenen Kontakt.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Lokal auf deinem Gerät gespeicherte Daten</h2>
+        <p>Folgende Daten werden ausschließlich im internen Gerätespeicher (oder beim Export/Backup im Ordner Downloads) gespeichert:</p>
+        <ul>
+          <li><strong>Fahrtelemetrie &amp; GPS-Tracks:</strong> Geschwindigkeit, Höhe, Schräglagenwinkel, G-Kräfte, Zeitstempel und Routenkoordinaten (Room-Datenbank &amp; lokale 20-Hz-CSV-Dateien).</li>
+          <li><strong>Garage &amp; Wartungseinträge:</strong> Motorradname, automatisch per GPS aktualisierter Kilometerstand und Wartungsintervalle.</li>
+          <li><strong>App-Einstellungen &amp; SOS-Kontakt:</strong> Einheitensystem, Sprache, Auto-Start-Auslöser und deine optionale Notfallnummer (Android DataStore).</li>
+          <li><strong>Exporte &amp; lokale Backups:</strong> GPX-Dateien, PDF-Fahrberichte sowie <code>Downloads/MotoPulse_Backup.zip</code> auf deine Anfrage oder bei aktiviertem Auto-Backup.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Optionale Netzwerkfunktionen &amp; Drittanbieterdienste</h2>
+        <p>MotoPulse funktioniert offline und greift nur in folgenden begrenzten Fällen auf das Internet zu:</p>
+        <ul>
+          <li>
+            <strong>Anonyme Absturzberichte (Firebase Crashlytics — optional):</strong>
+            Um technische Fehler zu erkennen und zu beheben, integriert MotoPulse Google Firebase Crashlytics
+            (<strong>ohne Firebase Analytics</strong>). Wenn unter <em>Einstellungen &rarr; Anonyme Absturzberichte</em> aktiviert,
+            sendet die App technische Absturzprotokolle (Stacktraces), Gerätemodell, Android-Version, App-Version, Build-Variante
+            und eine anonyme Crashlytics-Installations-ID. <strong>GPS-Routen, Standortkoordinaten, SOS-Telefonnummern und
+            persönliche Fahrdaten sind niemals in Absturzberichten enthalten.</strong> Du kannst dies jederzeit in den
+            App-Einstellungen deaktivieren. Siehe <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Datenschutzerklärung</a>.
+          </li>
+          <li>
+            <strong>Kartenanzeige (OpenStreetMap):</strong>
+            Beim Online-Anzeigen von Routenkarten oder Erstellen von PDF-Karten lädt MotoPulse öffentliche Kartenkacheln von
+            OpenStreetMap-Servern. Es werden nur reguläre HTTP-Kachelanfragen für den Kartenbereich gesendet; deine
+            aufgezeichneten Fahrdateien werden nicht hochgeladen. Siehe <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap Foundation Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>Manuelle Fehlerberichte (vom Nutzer ausgelöst):</strong>
+            Wenn du in den Einstellungen <em>Fehler melden / Diagnoseprotokolle senden</em> antippst, erstellt die App eine
+            technische Textdatei (Gerätemodell, Sensorliste, Berechtigungsstatus und technische Ereignisse ohne GPS-Daten),
+            die du selbst prüfen und über deine eigene E-Mail-App versenden kannst.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Weitere verwendete Berechtigungen</h2>
+        <ul>
+          <li><strong>Bluetooth (<code>BLUETOOTH_CONNECT</code>):</strong> Wird nur verwendet, wenn du den Auto-Start-Auslöser für Bluetooth-Helmintercom oder Motorrad-Display aktivierst, um das Verbinden/Trennen deines gewählten Geräts zu erkennen.</li>
+          <li><strong>Benachrichtigungen (<code>POST_NOTIFICATIONS</code>):</strong> Dient zur Anzeige der aktiven Aufzeichnungsbenachrichtigung im Vordergrund sowie lokaler Wartungserinnerungen aus der Garage.</li>
+          <li><strong>Bewegungssensoren (Beschleunigungsmesser &amp; Gyroskop):</strong> Werden in Echtzeit direkt auf dem Gerät für Schräglagenberechnung, G-Kraft-Messung und Sturzerkennung verarbeitet.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>6. Speicherdauer, Löschung &amp; deine Kontrolle</h2>
+        <p>
+          Da deine Fahr- und Garagendaten ausschließlich auf deinem Gerät gespeichert sind, hast du jederzeit die volle Kontrolle darüber:
+        </p>
+        <ul>
+          <li>Lösche einzelne Fahrten direkt im Reiter <em>Fahrten</em>.</li>
+          <li>Lösche alle gespeicherten Fahrten, Dateien, Garagendaten und Einstellungen auf einmal unter <em>Einstellungen &rarr; App zurücksetzen (Hard Reset)</em>.</li>
+          <li>Lösche deine lokale Backup-Datei (<code>Downloads/MotoPulse_Backup.zip</code>) jederzeit über den Dateimanager deines Geräts.</li>
+          <li>Deaktiviere anonyme Absturzberichte jederzeit in den <em>Einstellungen</em>.</li>
+        </ul>
+        <p>
+          Anonyme Absturzprotokolle, die von Firebase Crashlytics empfangen werden, werden gemäß dem Standard-Aufbewahrungsplan
+          von Firebase maximal 90 Tage gespeichert und danach dauerhaft gelöscht.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>7. Datenschutz für Kinder</h2>
+        <p>
+          MotoPulse richtet sich an Motorradfahrer und ist nicht für Kinder unter 13 Jahren (oder dem gesetzlichen Mindestalter
+          in deinem Land) bestimmt. Wir erheben wissentlich keine personenbezogenen Daten von Kindern.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>8. Änderungen &amp; Kontakt</h2>
+        <p>
+          Wir können diese Datenschutzerklärung aktualisieren, wenn neue Funktionen hinzukommen. Änderungen werden auf dieser
+          Seite mit einem aktualisierten Gültigkeitsdatum veröffentlicht.
+        </p>
+        <p>
+          Bei Fragen zum Datenschutz wende dich bitte an den Entwickler:<br />
+          <strong>Entwickler:</strong> Marcin Gajewski (MotoWyspiarz)<br />
+          <strong>E-Mail:</strong> <a href="mailto:motowyspiarz@gmail.com">motowyspiarz@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <!-- FRENCH VERSION -->
+    <main id="content-fr" class="hidden">
+      <p class="meta"><strong>Politique de confidentialité</strong> &bull; Date d'effet : 28 décembre 2026 &bull; Développeur : Marcin Gajewski (MotoWyspiarz)</p>
+
+      <section class="card highlight">
+        <h2>1. Résumé axé sur la confidentialité</h2>
+        <p>
+          <strong>MotoPulse</strong> est une application <em>hors ligne avant tout</em> dédiée à la télémétrie moto, à la mesure
+          de l'angle d'inclinaison et à l'analyse des trajets. Nous respectons votre vie privée : <strong>MotoPulse ne nécessite
+          aucun compte, n'affiche aucune publicité, ne suit pas vos trajets sur des serveurs externes et ne vend ni ne partage
+          jamais vos données personnelles.</strong>
+        </p>
+        <p>
+          Tous les trajets enregistrés, traces GPS, données de capteurs, suivis d'entretien du garage et sauvegardes sont stockés
+          <strong>exclusivement en local sur votre appareil</strong>.
+        </p>
+      </section>
+
+      <section class="card disclosure">
+        <h2>2. Divulgation importante — Autorisations sensibles</h2>
+        <h3>Localisation en arrière-plan (<code>ACCESS_BACKGROUND_LOCATION</code> &amp; <code>FOREGROUND_SERVICE_LOCATION</code>)</h3>
+        <p>
+          MotoPulse collecte et traite les données de localisation précise localement sur votre appareil <strong>même lorsque
+          l'application est fermée, réduite ou que l'écran est éteint</strong>, uniquement pour permettre l'enregistrement
+          automatique mains libres de vos trajets à moto (Auto-Start / Auto-Stop), l'enregistrement GPS continu en mode poche
+          et la récupération de vos coordonnées GPS pour les alertes d'urgence en cas de chute. Les données de localisation ne
+          sont <strong>jamais envoyées vers des serveurs du développeur</strong> et ne sont <strong>jamais utilisées à des fins
+          publicitaires ou de suivi</strong>. Vous pouvez désactiver l'Auto-Start ou révoquer l'autorisation de localisation en
+          arrière-plan à tout moment dans les paramètres Android.
+        </p>
+
+        <h3>SMS d'urgence SOS (<code>SEND_SMS</code>)</h3>
+        <p>
+          Si vous activez explicitement la Détection de chute (SOS) et configurez un numéro de contact d'urgence de confiance,
+          MotoPulse utilise l'autorisation <code>SEND_SMS</code> uniquement pour envoyer un SMS d'urgence automatique contenant
+          vos dernières coordonnées GPS connues (lien OpenStreetMap) lorsqu'un impact moto sévère est détecté et que le compte à
+          rebours d'annulation à l'écran n'est pas interrompu. MotoPulse ne lit jamais vos SMS, n'envoie aucun message marketing
+          et transmet le SMS d'urgence directement via votre opérateur mobile au contact que vous avez configuré.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Données stockées localement sur votre appareil</h2>
+        <p>Les données suivantes sont créées et conservées uniquement dans le stockage interne de votre appareil (ou dans le dossier Téléchargements lors d'un export/sauvegarde) :</p>
+        <ul>
+          <li><strong>Télémétrie &amp; traces GPS :</strong> vitesse, altitude, angle d'inclinaison, forces G, horodatage et coordonnées du parcours (base Room &amp; fichiers CSV locaux 20 Hz).</li>
+          <li><strong>Garage &amp; entretien :</strong> nom de la moto, kilométrage mis à jour automatiquement via le GPS et intervalles d'entretien.</li>
+          <li><strong>Préférences &amp; contact SOS :</strong> système d'unités, langue, déclencheurs Auto-Start et numéro d'urgence optionnel (Android DataStore).</li>
+          <li><strong>Exports &amp; sauvegardes locales :</strong> fichiers GPX, rapports PDF de sortie et <code>Downloads/MotoPulse_Backup.zip</code> créés à votre demande ou lorsque la sauvegarde automatique est activée.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Fonctions réseau optionnelles &amp; services tiers</h2>
+        <p>MotoPulse fonctionne hors ligne et n'accède à Internet que dans les cas limités suivants :</p>
+        <ul>
+          <li>
+            <strong>Rapports de plantage anonymes (Firebase Crashlytics — optionnel) :</strong>
+            Pour identifier et corriger les bugs techniques, MotoPulse intègre Google Firebase Crashlytics
+            (<strong>sans Firebase Analytics</strong>). Lorsqu'elle est activée dans <em>Paramètres &rarr; Rapports de plantage anonymes</em>,
+            l'application envoie des traces techniques de plantage, le modèle d'appareil, la version Android, la version de l'application,
+            la variante de build et un identifiant d'installation Crashlytics anonyme. <strong>Les trajets GPS, coordonnées de localisation,
+            numéros SOS et données personnelles de conduite ne sont jamais inclus dans ces rapports.</strong> Vous pouvez désactiver cette
+            option à tout moment dans les paramètres. Voir la <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Politique de confidentialité Firebase</a>.
+          </li>
+          <li>
+            <strong>Affichage des cartes (OpenStreetMap) :</strong>
+            Lors de l'affichage des cartes en ligne ou de la génération de cartes PDF, MotoPulse télécharge des tuiles cartographiques
+            publiques depuis les serveurs OpenStreetMap. Seules des requêtes HTTP standard de tuiles sont envoyées ; vos fichiers de
+            trajets ne sont jamais téléversés. Voir la <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">Politique de confidentialité OpenStreetMap Foundation</a>.
+          </li>
+          <li>
+            <strong>Signalement manuel de bug (à l'initiative de l'utilisateur) :</strong>
+            Si vous appuyez sur <em>Signaler un bug / envoyer les journaux de diagnostic</em> dans les paramètres, l'application prépare
+            un fichier texte technique (modèle d'appareil, liste des capteurs, état des autorisations et événements techniques sans GPS)
+            que vous vérifiez et envoyez manuellement via votre propre application e-mail.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Autres autorisations utilisées</h2>
+        <ul>
+          <li><strong>Bluetooth (<code>BLUETOOTH_CONNECT</code>) :</strong> Utilisée uniquement si vous activez le déclencheur Auto-Start par intercom Bluetooth ou écran moto afin de détecter la connexion/déconnexion de votre appareil sélectionné.</li>
+          <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) :</strong> Utilisée pour afficher la notification d'enregistrement de trajet en cours ainsi que les rappels locaux d'entretien du garage.</li>
+          <li><strong>Capteurs de mouvement (Accéléromètre &amp; Gyroscope) :</strong> Traités en temps réel sur l'appareil pour le calcul d'angle d'inclinaison, la mesure des forces G et la détection de chute.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>6. Conservation, suppression des données &amp; contrôle</h2>
+        <p>
+          Comme vos données de conduite et de garage résident exclusivement sur votre appareil, vous gardez un contrôle total à tout moment :
+        </p>
+        <ul>
+          <li>Supprimez des trajets individuels directement depuis l'onglet <em>Trajets</em>.</li>
+          <li>Effacez en une fois tous les trajets, fichiers, données de garage et paramètres via <em>Paramètres &rarr; Réinitialiser l'application (Hard Reset)</em>.</li>
+          <li>Supprimez votre fichier de sauvegarde local (<code>Downloads/MotoPulse_Backup.zip</code>) à tout moment via votre gestionnaire de fichiers.</li>
+          <li>Désactivez les rapports de plantage anonymes à tout moment dans les <em>Paramètres</em>.</li>
+        </ul>
+        <p>
+          Les journaux de plantage anonymes reçus par Firebase Crashlytics sont conservés automatiquement pendant 90 jours maximum,
+          conformément à la politique standard de Firebase, puis définitivement supprimés.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>7. Confidentialité des enfants</h2>
+        <p>
+          MotoPulse est destinée aux motards et ne s'adresse pas aux enfants de moins de 13 ans (ou l'âge minimum requis dans votre pays).
+          Nous ne collectons sciemment aucune information personnelle auprès d'enfants.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>8. Modifications &amp; Contact</h2>
+        <p>
+          Nous pouvons mettre à jour cette Politique de confidentialité lors de l'ajout de nouvelles fonctionnalités. Toute modification
+          sera publiée sur cette page avec une date d'effet actualisée.
+        </p>
+        <p>
+          Pour toute question relative à la confidentialité ou à la protection des données, contactez le développeur :<br />
+          <strong>Développeur :</strong> Marcin Gajewski (MotoWyspiarz)<br />
+          <strong>E-mail :</strong> <a href="mailto:motowyspiarz@gmail.com">motowyspiarz@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
     <footer>
       &copy; 2026 MotoPulse &mdash; Marcin Gajewski (MotoWyspiarz). All rights reserved.
     </footer>
   </div>
 
   <script>
+    const supportedLangs = ['en', 'pl', 'de', 'fr'];
+
     function setLang(lang) {
-      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
-      document.getElementById('content-pl').classList.toggle('hidden', lang !== 'pl');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-      document.getElementById('btn-pl').classList.toggle('active', lang === 'pl');
+      if (!supportedLangs.includes(lang)) lang = 'en';
+      supportedLangs.forEach(code => {
+        const content = document.getElementById('content-' + code);
+        const btn = document.getElementById('btn-' + code);
+        if (content) content.classList.toggle('hidden', lang !== code);
+        if (btn) btn.classList.toggle('active', lang === code);
+      });
       document.documentElement.lang = lang;
       try { localStorage.setItem('motopulse_lang', lang); } catch (e) {}
     }
@@ -434,11 +696,14 @@
     (function initLang() {
       let saved = null;
       try { saved = localStorage.getItem('motopulse_lang'); } catch (e) {}
-      if (saved === 'pl' || saved === 'en') {
+      if (saved && supportedLangs.includes(saved)) {
         setLang(saved);
       } else {
         const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
-        setLang(navLang.startsWith('pl') ? 'pl' : 'en');
+        if (navLang.startsWith('pl')) setLang('pl');
+        else if (navLang.startsWith('de')) setLang('de');
+        else if (navLang.startsWith('fr')) setLang('fr');
+        else setLang('en');
       }
     })();
   </script>
