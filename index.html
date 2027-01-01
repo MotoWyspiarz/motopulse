@@ -167,6 +167,7 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .btn-secondary:hover { border-color: rgba(0, 229, 255, 0.45); }
     .btn-coffee {
       background: linear-gradient(90deg, #ff8f00, var(--orange));
       color: #140a00;
@@ -444,6 +445,7 @@
         <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
         <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Screens</a>
         <a href="#news" class="nav-link" data-i18n="nav_news">News</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
         <a href="privacy-policy.html" class="nav-link" data-i18n="nav_privacy">Privacy Policy</a>
         <div class="lang-switch" role="tablist" aria-label="Language">
           <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
@@ -596,6 +598,21 @@
         </a>
       </div>
     </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding-top: 0;">
+      <div class="support-box">
+        <div>
+          <h3 data-i18n="contact_t">✉️ Get in Touch</h3>
+          <p data-i18n="contact_d">
+            Have a question, want to chat, share an idea for MotoPulse, or just say hello? Feel free to send me a private message — I read and reply to every email personally.
+          </p>
+        </div>
+        <a href="mailto:motowyspiarz@gmail.com?subject=MotoPulse" class="btn btn-secondary" data-i18n="contact_btn">
+          Contact Me
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -622,6 +639,7 @@
         gal_title: "App Preview",
         gal_sub: "Click any screen to zoom in. Pure AMOLED Dark interface designed for motorcycles.",
         nav_news: "News",
+        nav_contact: "Contact",
         nav_privacy: "Privacy Policy",
         hero_badge: "Android • 100% Offline-First • No Ads • No Account",
         hero_title_1: "Motorcycle Telemetry & ",
@@ -668,6 +686,9 @@
         sup_t: "☕ Support Independent Development",
         sup_d: "MotoPulse is an independent passion project built by Marcin Gajewski — 100% free and offline, with no ads or data tracking. If you appreciate the work behind it, a voluntary virtual coffee helps keep it growing.",
         sup_btn: "Buy Me a Coffee",
+        contact_t: "✉️ Get in Touch",
+        contact_d: "Have a question, want to chat, share an idea for MotoPulse, or just say hello? Feel free to send me a private message — I read and reply to every email personally.",
+        contact_btn: "Contact Me",
         footer_copy: "© 2026 MotoPulse — Created by Marcin Gajewski (MotoWyspiarz)"
       },
       pl: {
@@ -676,6 +697,7 @@
         gal_title: "Podgląd aplikacji",
         gal_sub: "Kliknij dowolny ekran, aby go powiększyć. Czysty interfejs AMOLED stworzony na motocykl.",
         nav_news: "Aktualności",
+        nav_contact: "Kontakt",
         nav_privacy: "Polityka Prywatności",
         hero_badge: "Android • 100% Offline • Zero Reklam • Bez Konta",
         hero_title_1: "Telemetria Motocyklowa i ",
@@ -722,6 +744,9 @@
         sup_t: "☕ Wesprzyj niezależny rozwój projektu",
         sup_d: "MotoPulse to niezależny projekt tworzony z pasji przez Marcina Gajewskiego — w 100% za darmo i offline, bez reklam i zbierania danych. Jeśli doceniasz włożoną pracę, dobrowolna wirtualna kawa pomoże w dalszym rozwoju.",
         sup_btn: "Postaw wirtualną kawę",
+        contact_t: "✉️ Skontaktuj się ze mną",
+        contact_d: "Masz pytania, chcesz o czymś porozmawiać, masz pomysł na nową funkcję albo po prostu chcesz się odezwać i coś powiedzieć? Wyślij mi prywatną wiadomość — osobiście czytam i odpowiadam na każdego maila.",
+        contact_btn: "Skontaktuj się",
         footer_copy: "© 2026 MotoPulse — Autor: Marcin Gajewski (MotoWyspiarz)"
       },
       de: {
@@ -730,6 +755,7 @@
         gal_title: "App-Vorschau",
         gal_sub: "Klicke auf einen Bildschirm zum Vergrößern. Kontrastreiches AMOLED-Dark-Design für Motorräder.",
         nav_news: "News",
+        nav_contact: "Kontakt",
         nav_privacy: "Datenschutz",
         hero_badge: "Android • 100% Offline-First • Keine Werbung • Kein Konto",
         hero_title_1: "Motorrad-Telemetrie & ",
@@ -770,6 +796,9 @@
         sup_t: "☕ Unabhängige Entwicklung unterstützen",
         sup_d: "MotoPulse ist ein unabhängiges Herzensprojekt von Marcin Gajewski — 100% kostenlos und offline, ohne Werbung oder Datentracking. Wenn dir die Arbeit gefällt, hilft ein freiwilliger virtueller Kaffee bei der Weiterentwicklung.",
         sup_btn: "Virtuellen Kaffee spendieren",
+        contact_t: "✉️ Kontakt aufnehmen",
+        contact_d: "Hast du Fragen, möchtest dich austauschen, hast eine Idee für MotoPulse oder willst einfach kurz Hallo sagen? Schreib mir gerne eine private Nachricht — ich lese und beantworte jede E-Mail persönlich.",
+        contact_btn: "Kontakt",
         footer_copy: "© 2026 MotoPulse — Entwickelt von Marcin Gajewski (MotoWyspiarz)"
       },
       fr: {
@@ -778,6 +807,7 @@
         gal_title: "Aperçu de l'application",
         gal_sub: "Cliquez sur un écran pour zoomer. Interface AMOLED sombre conçue pour la moto.",
         nav_news: "Actualités",
+        nav_contact: "Contact",
         nav_privacy: "Confidentialité",
         hero_badge: "Android • 100% Hors ligne • Sans pub • Sans compte",
         hero_title_1: "Télémétrie Moto & ",
@@ -818,6 +848,9 @@
         sup_t: "☕ Soutenir le développement indépendant",
         sup_d: "MotoPulse est un projet indépendant créé par passion par Marcin Gajewski — 100% gratuit et hors ligne, sans publicité ni suivi. Si vous appréciez le travail réalisé, un café virtuel volontaire aide à faire évoluer le projet.",
         sup_btn: "Offrir un café virtuel",
+        contact_t: "✉️ Me contacter",
+        contact_d: "Vous avez une question, envie de discuter, une idée pour MotoPulse ou simplement envie de passer dire bonjour ? N'hésitez pas à m'envoyer un message privé — je lis et réponds personnellement à chaque e-mail.",
+        contact_btn: "Me contacter",
         footer_copy: "© 2026 MotoPulse — Créé par Marcin Gajewski (MotoWyspiarz)"
       }
     };
